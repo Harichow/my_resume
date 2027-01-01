@@ -23,18 +23,16 @@ export default function Hero({ darkMode, onResumeClick }: HeroProps) {
             <h1 className={`text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 ${
               darkMode ? 'text-white' : 'text-gray-900'
             }`}>
-              Hi, I'm <span className="text-blue-600">Amilineni Hari</span>
+              Amilineni Hari
             </h1>
-            <p className={`text-xl sm:text-2xl mb-8 ${
-              darkMode ? 'text-gray-300' : 'text-gray-600'
-            }`}>
-              Full-Stack Developer | Problem Solver | Tech Enthusiast
+            <p className={`text-xl sm:text-2xl font-semibold mb-8 text-blue-600`}>
+              AI/ML Engineer | Generative AI | Machine Learning
             </p>
             <p className={`text-lg mb-12 max-w-2xl mx-auto ${
-              darkMode ? 'text-gray-400' : 'text-gray-500'
+              darkMode ? 'text-gray-300' : 'text-gray-600'
             }`}>
-              Building elegant solutions to complex problems. Passionate about creating
-              meaningful user experiences with modern web technologies.
+              Computer Science graduate building practical AI applications, from voice assistants
+              and natural-language image search to medical image classification.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

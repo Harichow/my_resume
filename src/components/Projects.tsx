@@ -20,25 +20,28 @@ interface ProjectsProps {
 const projects: Project[] = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
-    description: 'A full-featured online shopping platform with cart, payments, and admin panel',
-    longDescription: 'Built a comprehensive e-commerce solution using React, Node.js, and MongoDB. Features include user authentication, product catalog with search and filters, shopping cart with persistent storage, secure payment integration, order management, and a powerful admin dashboard for inventory and analytics.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Stripe', 'TailwindCSS'],
-    image: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800',
-    demoUrl: 'https://demo.example.com',
-    githubUrl: 'https://github.com/yourusername/ecommerce'
+    title: 'AI Voice Assistant',
+    description: 'Hands-free voice assistant with speech recognition, conversational responses, and spoken output.',
+    longDescription: 'Built a hands-free assistant combining OpenAI Whisper speech recognition, Qwen 2.5:3B responses through Ollama, and macOS text-to-speech. Added adaptive microphone calibration, silence-based voice detection, spoken requests up to 60 seconds, and voice-controlled conversation management with eight-turn memory and contextual follow-up questions.',
+    tags: ['Python', 'OpenAI Whisper', 'Ollama', 'Qwen 2.5:3B', 'NumPy', 'SciPy'],
+    image: ''
   },
   {
     id: 2,
-    title: 'Task Management App',
-    description: 'Collaborative project management tool with real-time updates',
-    longDescription: 'Developed a modern task management application inspired by Trello and Asana. Features drag-and-drop kanban boards, real-time collaboration using WebSockets, team workspaces, task assignments with due dates, file attachments, comments, and activity tracking. Built with React, TypeScript, and Supabase for real-time data sync.',
-    tags: ['React', 'TypeScript', 'Supabase', 'WebSockets', 'Drag & Drop'],
-    image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=800',
-    demoUrl: 'https://demo.example.com',
-    githubUrl: 'https://github.com/yourusername/taskmanager'
+    title: 'AI Photo Search Studio',
+    description: 'Search personal photo collections using natural-language descriptions.',
+    longDescription: 'Developed an AI-powered photo search application with Streamlit and CLIP ViT-B-32 to match text descriptions with images. Implemented similarity ranking and filtering, plus photo uploads, collection management, and search history.',
+    tags: ['Python', 'Streamlit', 'CLIP', 'Sentence Transformers', 'PyTorch'],
+    image: ''
   },
-  
+  {
+    id: 3,
+    title: 'Lung Cancer Detection',
+    description: 'Chest CT image classification model developed during a Software Engineer internship.',
+    longDescription: 'Developed a lung cancer detection model using DenseNet-121 and TensorFlow to classify chest CT images. Prepared DICOM and JPEG data with resizing, normalization, and augmentation. Evaluated model performance using accuracy, precision, recall, F1 score, and AUC-ROC, and collaborated with faculty to refine results and document experiments.',
+    tags: ['Python', 'TensorFlow', 'DenseNet-121', 'Medical Imaging', 'Model Evaluation'],
+    image: ''
+  }
 ];
 
 export default function Projects({ darkMode }: ProjectsProps) {
@@ -52,18 +55,13 @@ export default function Projects({ darkMode }: ProjectsProps) {
     : projects.filter(p => p.tags.includes(filter));
 
   return (
-    <section
-      id="projects"
-      className={`py-20 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}
-    >
+    <section id="projects" className={`py-20 ${darkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className={`text-4xl font-bold mb-4 text-center ${
-          darkMode ? 'text-white' : 'text-gray-900'
-        }`}>
-          Projects
+        <h2 className={`text-4xl font-bold mb-4 text-center ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+          Selected AI & ML Projects
         </h2>
         <p className={`text-center mb-12 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-          Here are some of my recent works
+          Applied machine learning, generative AI, and practical software engineering
         </p>
 
         <div className="flex flex-wrap justify-center gap-2 mb-12">
@@ -71,6 +69,7 @@ export default function Projects({ darkMode }: ProjectsProps) {
             <button
               key={tag}
               onClick={() => setFilter(tag)}
+              aria-pressed={filter === tag}
               className={`px-4 py-2 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${
                 filter === tag
                   ? 'bg-blue-600 text-white'

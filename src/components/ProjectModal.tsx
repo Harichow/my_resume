@@ -60,13 +60,15 @@ export default function ProjectModal({ project, darkMode, onClose }: ProjectModa
         </button>
 
         <div className="p-8">
-          <div className="mb-6">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-64 object-cover rounded-lg"
-            />
-          </div>
+          {project.image && (
+            <div className="mb-6">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-64 object-cover rounded-lg"
+              />
+            </div>
+          )}
 
           <h2
             id="modal-title"
